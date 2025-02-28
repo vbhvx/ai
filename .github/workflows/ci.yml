@@ -1,0 +1,11 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  kb-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      # Knowledge-base integrity check (see tools/check_kb.py); stdlib only, no installs.
+      - run: python3 -I tools/check_kb.py
