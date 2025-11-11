@@ -1,0 +1,1409 @@
+[
+ {
+  "num": "00",
+  "title": "How to Use This Knowledge Base",
+  "line": 1,
+  "topics": [
+   {
+    "num": "00.1",
+    "title": "Learning structure",
+    "line": 2,
+    "subs": [
+     {
+      "title": "Foundations \u2192 mathematical optimization, generalization, and data hygiene",
+      "line": 3
+     },
+     {
+      "title": "Model internals \u2192 attention, transformers, tokenization, and adaptation",
+      "line": 4
+     },
+     {
+      "title": "Retrieval and prompting \u2192 embeddings, ANN search, RAG, and structured outputs",
+      "line": 5
+     },
+     {
+      "title": "Agents and safety \u2192 tool orchestration, memory, sandboxing, and threat defense",
+      "line": 6
+     },
+     {
+      "title": "Production AI systems \u2192 evaluation, telemetry, GPU serving, and cost engineering",
+      "line": 7
+     },
+     {
+      "title": "Practice \u2192 design, benchmark, evaluate, and ship end-to-end AI systems",
+      "line": 8
+     }
+    ]
+   },
+   {
+    "num": "00.2",
+    "title": "Documentation standards",
+    "line": 9,
+    "subs": [
+     {
+      "title": "Definitions and purpose",
+      "line": 10
+     },
+     {
+      "title": "Problem being solved",
+      "line": 11
+     },
+     {
+      "title": "Mental models and analogies",
+      "line": 12
+     },
+     {
+      "title": "Internal mechanisms and component responsibilities",
+      "line": 13
+     },
+     {
+      "title": "Architecture and sequence diagrams",
+      "line": 14
+     },
+     {
+      "title": "Interfaces, contracts, and data structures",
+      "line": 15
+     },
+     {
+      "title": "Implementation examples",
+      "line": 16
+     },
+     {
+      "title": "Alternatives and trade-offs",
+      "line": 17
+     },
+     {
+      "title": "Failure modes and recovery",
+      "line": 18
+     },
+     {
+      "title": "Security and privacy considerations",
+      "line": 19
+     },
+     {
+      "title": "Performance and scaling considerations",
+      "line": 20
+     },
+     {
+      "title": "Testing and operational concerns",
+      "line": 21
+     },
+     {
+      "title": "Real-world examples and project applications",
+      "line": 22
+     },
+     {
+      "title": "Open questions and references",
+      "line": 23
+     }
+    ]
+   },
+   {
+    "num": "00.3",
+    "title": "Evidence and implementation status",
+    "line": 24,
+    "subs": [
+     {
+      "title": "Implemented and verified",
+      "line": 25
+     },
+     {
+      "title": "Configured but not verified at runtime",
+      "line": 26
+     },
+     {
+      "title": "Partially implemented",
+      "line": 27
+     },
+     {
+      "title": "Proposed design",
+      "line": 28
+     },
+     {
+      "title": "Not implemented",
+      "line": 29
+     },
+     {
+      "title": "Not applicable",
+      "line": 30
+     },
+     {
+      "title": "Unknown / requires investigation",
+      "line": 31
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "01",
+  "title": "Math, Data, and Machine Learning Foundations",
+  "line": 32,
+  "topics": [
+   {
+    "num": "01.1",
+    "title": "ML problem formulation and metrics",
+    "line": 33,
+    "subs": [
+     {
+      "title": "Supervised, unsupervised, self-supervised, and reinforcement learning",
+      "line": 34
+     },
+     {
+      "title": "Classification vs regression vs ranking vs generation objectives",
+      "line": 35
+     },
+     {
+      "title": "Precision, recall, F1, PR-AUC vs ROC-AUC, and calibration (ECE)",
+      "line": 36
+     },
+     {
+      "title": "Ranking metrics (MRR, NDCG@k, Recall@k)",
+      "line": 37
+     },
+     {
+      "title": "Offline proxy metrics vs online business outcomes",
+      "line": 38
+     }
+    ]
+   },
+   {
+    "num": "01.2",
+    "title": "Loss functions and optimization",
+    "line": 39,
+    "subs": [
+     {
+      "title": "Cross-entropy, KL divergence, MSE/Huber, and contrastive losses (InfoNCE)",
+      "line": 40
+     },
+     {
+      "title": "Gradient descent, momentum, Adam, and AdamW decoupled weight decay",
+      "line": 41
+     },
+     {
+      "title": "Learning-rate schedules (warmup, cosine decay) and gradient clipping",
+      "line": 42
+     },
+     {
+      "title": "Mixed precision training (FP16, BF16, FP8) and loss scaling",
+      "line": 43
+     },
+     {
+      "title": "Vanishing/exploding gradients and numerical stability",
+      "line": 44
+     }
+    ]
+   },
+   {
+    "num": "01.3",
+    "title": "Generalization, regularization, and bias-variance",
+    "line": 45,
+    "subs": [
+     {
+      "title": "Bias-variance trade-off and double descent intuition",
+      "line": 46
+     },
+     {
+      "title": "L1/L2 weight decay, dropout, early stopping, and data augmentation",
+      "line": 47
+     },
+     {
+      "title": "Distribution shift (covariate, label, concept drift)",
+      "line": 48
+     },
+     {
+      "title": "Overfitting detection and validation curve diagnostics",
+      "line": 49
+     },
+     {
+      "title": "Calibration and uncertainty estimation",
+      "line": 50
+     }
+    ]
+   },
+   {
+    "num": "01.4",
+    "title": "Data pipelines, splitting, and leakage prevention",
+    "line": 51,
+    "subs": [
+     {
+      "title": "Train/validation/test splits, stratification, and group/time-based splits",
+      "line": 52
+     },
+     {
+      "title": "Data leakage patterns (target leakage, duplicate leakage, preprocessing fit leakage)",
+      "line": 53
+     },
+     {
+      "title": "Deduplication (MinHash, exact, semantic) and PII scrubbing",
+      "line": 54
+     },
+     {
+      "title": "Labeling quality, inter-annotator agreement, and active learning",
+      "line": 55
+     },
+     {
+      "title": "Dataset versioning and lineage tracking",
+      "line": 56
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "02",
+  "title": "Deep Learning and Transformer Internals",
+  "line": 57,
+  "topics": [
+   {
+    "num": "02.1",
+    "title": "Neural building blocks and normalization",
+    "line": 58,
+    "subs": [
+     {
+      "title": "Linear layers, residual skip connections, and MLP / SwiGLU blocks",
+      "line": 59
+     },
+     {
+      "title": "Activation functions (ReLU, GELU, SiLU)",
+      "line": 60
+     },
+     {
+      "title": "LayerNorm vs RMSNorm and Pre-Norm vs Post-Norm stability",
+      "line": 61
+     },
+     {
+      "title": "Backpropagation, autograd graphs, and activation checkpointing",
+      "line": 62
+     },
+     {
+      "title": "Weight initialization and gradient flow",
+      "line": 63
+     }
+    ]
+   },
+   {
+    "num": "02.2",
+    "title": "Attention and self-attention mechanics",
+    "line": 64,
+    "subs": [
+     {
+      "title": "Scaled dot-product attention ($Q, K, V$) and causal masking",
+      "line": 65
+     },
+     {
+      "title": "Multi-Head Attention (MHA) representation subspaces",
+      "line": 66
+     },
+     {
+      "title": "Multi-Query Attention (MQA) and Grouped-Query Attention (GQA)",
+      "line": 67
+     },
+     {
+      "title": "FlashAttention IO-aware tiling and SRAM vs HBM bandwidth",
+      "line": 68
+     },
+     {
+      "title": "Sparse, sliding-window, and linear attention variants",
+      "line": 69
+     }
+    ]
+   },
+   {
+    "num": "02.3",
+    "title": "Transformer architecture and KV caching",
+    "line": 70,
+    "subs": [
+     {
+      "title": "Decoder-only vs encoder-only vs encoder-decoder topologies",
+      "line": 71
+     },
+     {
+      "title": "Positional encodings (sinusoidal, RoPE, ALiBi) and context-length extrapolation",
+      "line": 72
+     },
+     {
+      "title": "Mixture-of-Experts (MoE) routing, load balancing, and capacity factors",
+      "line": 73
+     },
+     {
+      "title": "Key-Value (KV) cache mechanics during autoregressive decoding",
+      "line": 74
+     },
+     {
+      "title": "KV cache memory footprint math and context bottlenecks",
+      "line": 75
+     }
+    ]
+   },
+   {
+    "num": "02.4",
+    "title": "Tokenization and vocabulary design",
+    "line": 76,
+    "subs": [
+     {
+      "title": "Byte-Pair Encoding (BPE), WordPiece, and Unigram LM",
+      "line": 77
+     },
+     {
+      "title": "Byte-level BPE, UTF-8 fallback, and special control tokens",
+      "line": 78
+     },
+     {
+      "title": "Fertility / compression ratio across code, English, and non-Latin scripts",
+      "line": 79
+     },
+     {
+      "title": "Impact of vocabulary size on embedding matrix and softmax cost",
+      "line": 80
+     },
+     {
+      "title": "Tokenization edge cases (trailing spaces, numbers, prompt boundaries)",
+      "line": 81
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "03",
+  "title": "Pre-Training, Post-Training, and Model Adaptation",
+  "line": 82,
+  "topics": [
+   {
+    "num": "03.1",
+    "title": "Scaling laws and pre-training dynamics",
+    "line": 83,
+    "subs": [
+     {
+      "title": "Kaplan vs Chinchilla compute-optimal scaling laws",
+      "line": 84
+     },
+     {
+      "title": "Compute budgets (FLOPs $\\approx 6ND$), token-to-parameter ratios, and over-training for inference",
+      "line": 85
+     },
+     {
+      "title": "Distributed training (DDP, FSDP/ZeRO, Tensor & Pipeline Parallelism)",
+      "line": 86
+     },
+     {
+      "title": "Synthetic data mixing and curriculum scheduling",
+      "line": 87
+     },
+     {
+      "title": "Checkpoint fault tolerance and loss-spike recovery",
+      "line": 88
+     }
+    ]
+   },
+   {
+    "num": "03.2",
+    "title": "Supervised fine-tuning and PEFT",
+    "line": 89,
+    "subs": [
+     {
+      "title": "Instruction tuning, chat templates, and loss masking on assistant turns",
+      "line": 90
+     },
+     {
+      "title": "Full fine-tuning vs Parameter-Efficient Fine-Tuning (PEFT)",
+      "line": 91
+     },
+     {
+      "title": "LoRA (Low-Rank Adaptation) matrix decomposition and rank selection",
+      "line": 92
+     },
+     {
+      "title": "QLoRA (4-bit NF4 base + BF16 adapters) memory savings",
+      "line": 93
+     },
+     {
+      "title": "Catastrophic forgetting and multi-task dataset balancing",
+      "line": 94
+     }
+    ]
+   },
+   {
+    "num": "03.3",
+    "title": "Alignment, preference optimization, and RL",
+    "line": 95,
+    "subs": [
+     {
+      "title": "Reward modeling and Bradley-Terry preference formulation",
+      "line": 96
+     },
+     {
+      "title": "RLHF with PPO (policy, reference, critic, reward models)",
+      "line": 97
+     },
+     {
+      "title": "Direct Preference Optimization (DPO) and offline preference pairs",
+      "line": 98
+     },
+     {
+      "title": "Verifiable-reward RL (GRPO / RLVR) for math and coding",
+      "line": 99
+     },
+     {
+      "title": "Reward hacking, sycophancy, and refusal calibration",
+      "line": 100
+     }
+    ]
+   },
+   {
+    "num": "03.4",
+    "title": "Quantization and model distillation",
+    "line": 101,
+    "subs": [
+     {
+      "title": "Post-Training Quantization (PTQ): GPTQ, AWQ, SmoothQuant",
+      "line": 102
+     },
+     {
+      "title": "Quantization-Aware Training (QAT)",
+      "line": 103
+     },
+     {
+      "title": "FP8, INT8, INT4 formats and activation outlier handling",
+      "line": 104
+     },
+     {
+      "title": "Knowledge distillation (logit matching and synthetic trace distillation)",
+      "line": 105
+     },
+     {
+      "title": "Accuracy-throughput-VRAM trade-offs",
+      "line": 106
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "04",
+  "title": "Embeddings, Vector Search, and Retrieval Foundations",
+  "line": 107,
+  "topics": [
+   {
+    "num": "04.1",
+    "title": "Dense, sparse, and hybrid representations",
+    "line": 108,
+    "subs": [
+     {
+      "title": "Bi-encoder dense embeddings vs sparse lexical BM25",
+      "line": 109
+     },
+     {
+      "title": "Learned sparse retrieval (SPLADE) and late interaction (ColBERT)",
+      "line": 110
+     },
+     {
+      "title": "Embedding model selection, dimensions, and Matryoshka representations",
+      "line": 111
+     },
+     {
+      "title": "Domain mismatch and fine-tuning embeddings with hard negatives",
+      "line": 112
+     },
+     {
+      "title": "Hybrid fusion (Reciprocal Rank Fusion vs learned score normalization)",
+      "line": 113
+     }
+    ]
+   },
+   {
+    "num": "04.2",
+    "title": "Vector similarity and index fundamentals",
+    "line": 114,
+    "subs": [
+     {
+      "title": "Cosine similarity, dot product, and Euclidean ($L_2$) distance equivalence",
+      "line": 115
+     },
+     {
+      "title": "Curse of dimensionality and recall vs latency vs memory trade-offs",
+      "line": 116
+     },
+     {
+      "title": "Flat exact search vs Approximate Nearest Neighbor (ANN)",
+      "line": 117
+     },
+     {
+      "title": "Inverted file indexes (IVF) and cluster probing (`nprobe`)",
+      "line": 118
+     },
+     {
+      "title": "Product Quantization (PQ) and Scalar Quantization (SQ8 / binary)",
+      "line": 119
+     }
+    ]
+   },
+   {
+    "num": "04.3",
+    "title": "Graph-based ANN and vector databases",
+    "line": 120,
+    "subs": [
+     {
+      "title": "HNSW (Hierarchical Navigable Small World) multi-layer graph traversal",
+      "line": 121
+     },
+     {
+      "title": "DiskANN / Vamana SSD-backed graphs for billion-scale vectors",
+      "line": 122
+     },
+     {
+      "title": "Filtered vector search (pre-filtering, post-filtering, single-stage HNSW predicates)",
+      "line": 123
+     },
+     {
+      "title": "Vector DB architectures (pgvector, Qdrant, Milvus, Pinecone, OpenSearch)",
+      "line": 124
+     },
+     {
+      "title": "Index mutability, deletes, compaction, and shard sizing",
+      "line": 125
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "05",
+  "title": "Retrieval-Augmented Generation (RAG) Architecture",
+  "line": 126,
+  "topics": [
+   {
+    "num": "05.1",
+    "title": "Ingestion, parsing, and chunking pipelines",
+    "line": 127,
+    "subs": [
+     {
+      "title": "Document parsers (PDF layout, tables, HTML, OCR, code ASTs)",
+      "line": 128
+     },
+     {
+      "title": "Chunking strategies (fixed-token, recursive, semantic, parent-child hierarchical)",
+      "line": 129
+     },
+     {
+      "title": "Chunk size vs overlap trade-offs and contextual retrieval headers",
+      "line": 130
+     },
+     {
+      "title": "Metadata extraction (source, timestamps, ACL tags, section paths)",
+      "line": 131
+     },
+     {
+      "title": "Incremental sync, content hashing, and deletion propagation",
+      "line": 132
+     }
+    ]
+   },
+   {
+    "num": "05.2",
+    "title": "Query understanding and hybrid retrieval",
+    "line": 133,
+    "subs": [
+     {
+      "title": "Query rewriting, expansion, and multi-query decomposition",
+      "line": 134
+     },
+     {
+      "title": "HyDE (Hypothetical Document Embeddings) and step-back prompting",
+      "line": 135
+     },
+     {
+      "title": "Intent classification and structured-SQL vs vector-index routing",
+      "line": 136
+     },
+     {
+      "title": "Hybrid dense + BM25 execution and RRF merging",
+      "line": 137
+     },
+     {
+      "title": "Handling freshness, temporal filters, and exact identifier queries",
+      "line": 138
+     }
+    ]
+   },
+   {
+    "num": "05.3",
+    "title": "Reranking, context assembly, and citations",
+    "line": 139,
+    "subs": [
+     {
+      "title": "Two-stage retrieval: fast recall + cross-encoder reranking",
+      "line": 140
+     },
+     {
+      "title": "Diversity deduplication (MMR) and lost-in-the-middle positioning",
+      "line": 141
+     },
+     {
+      "title": "Token budget packing and parent-document expansion",
+      "line": 142
+     },
+     {
+      "title": "Grounded citations, span provenance, and \"no-answer\" abstention",
+      "line": 143
+     },
+     {
+      "title": "Caching embeddings, retrieval results, and rerank scores",
+      "line": 144
+     }
+    ]
+   },
+   {
+    "num": "05.4",
+    "title": "Multi-tenant security and RAG governance",
+    "line": 145,
+    "subs": [
+     {
+      "title": "Pre-retrieval ACL filtering vs post-retrieval authorization",
+      "line": 146
+     },
+     {
+      "title": "Document-level permissions propagation from upstream sources",
+      "line": 147
+     },
+     {
+      "title": "PII redaction before indexing and tenant-isolated namespaces",
+      "line": 148
+     },
+     {
+      "title": "Evaluation of retrieval coverage vs generation faithfulness",
+      "line": 149
+     },
+     {
+      "title": "Compliance audit trails and right-to-be-forgotten deletes",
+      "line": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "06",
+  "title": "LLM Application Engineering and Prompt Architecture",
+  "line": 151,
+  "topics": [
+   {
+    "num": "06.1",
+    "title": "Prompt contracts and structured outputs",
+    "line": 152,
+    "subs": [
+     {
+      "title": "System vs developer vs user prompt separation",
+      "line": 153
+     },
+     {
+      "title": "Few-shot example selection (static vs dynamic similarity-based)",
+      "line": 154
+     },
+     {
+      "title": "Structured outputs: JSON Schema, Pydantic validation, and retry-with-error",
+      "line": 155
+     },
+     {
+      "title": "Constrained decoding (CFG / regex / FSM token masking)",
+      "line": 156
+     },
+     {
+      "title": "Prompt versioning, templating, and regression diffs",
+      "line": 157
+     }
+    ]
+   },
+   {
+    "num": "06.2",
+    "title": "Context engineering and prompt caching",
+    "line": 158,
+    "subs": [
+     {
+      "title": "Context window budgeting (system, memory, retrieved chunks, tools, output)",
+      "line": 159
+     },
+     {
+      "title": "KV-prefix prompt caching (static prefix ordering, cache hit rates)",
+      "line": 160
+     },
+     {
+      "title": "Conversation summarization, sliding windows, and state compression",
+      "line": 161
+     },
+     {
+      "title": "Long-context needle-in-a-haystack failure modes",
+      "line": 162
+     },
+     {
+      "title": "Token counting and truncation invariants",
+      "line": 163
+     }
+    ]
+   },
+   {
+    "num": "06.3",
+    "title": "Model routing, fallbacks, and cost engineering",
+    "line": 164,
+    "subs": [
+     {
+      "title": "Tiered routing (deterministic rules \u2192 small model \u2192 frontier model)",
+      "line": 165
+     },
+     {
+      "title": "Semantic routing and complexity classifiers",
+      "line": 166
+     },
+     {
+      "title": "Multi-provider failover, hedging, and rate-limit quota pooling",
+      "line": 167
+     },
+     {
+      "title": "Streaming UX (SSE token streaming, partial JSON, cancellation)",
+      "line": 168
+     },
+     {
+      "title": "Cost-per-task modeling and unit economics",
+      "line": 169
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "07",
+  "title": "AI Agents, Tool Use, and Multi-Agent Orchestration",
+  "line": 170,
+  "topics": [
+   {
+    "num": "07.1",
+    "title": "Agent execution loops and state machines",
+    "line": 171,
+    "subs": [
+     {
+      "title": "Single-turn chains vs ReAct vs Plan-and-Execute vs DAG workflows",
+      "line": 172
+     },
+     {
+      "title": "Explicit state machines, checkpointing, and durable resume",
+      "line": 173
+     },
+     {
+      "title": "Step budgets, loop detection, and termination criteria",
+      "line": 174
+     },
+     {
+      "title": "Deterministic code orchestration vs autonomous model control",
+      "line": 175
+     },
+     {
+      "title": "Replayability and idempotent side effects",
+      "line": 176
+     }
+    ]
+   },
+   {
+    "num": "07.2",
+    "title": "Tool calling and protocol contracts (MCP)",
+    "line": 177,
+    "subs": [
+     {
+      "title": "JSON-schema tool definitions, descriptions, and strict parameter typing",
+      "line": 178
+     },
+     {
+      "title": "Parallel tool calls, error recovery, and structured tool errors",
+      "line": 179
+     },
+     {
+      "title": "Model Context Protocol (MCP) hosts, clients, servers, and capabilities",
+      "line": 180
+     },
+     {
+      "title": "Tool discovery, dynamic tool loading, and context bloat mitigation",
+      "line": 181
+     },
+     {
+      "title": "Idempotency keys and dry-run / read-only vs mutating tools",
+      "line": 182
+     }
+    ]
+   },
+   {
+    "num": "07.3",
+    "title": "Agent memory architectures",
+    "line": 183,
+    "subs": [
+     {
+      "title": "Working memory (scratchpads, artifacts, rolling context)",
+      "line": 184
+     },
+     {
+      "title": "Short-term session state and checkpoint stores",
+      "line": 185
+     },
+     {
+      "title": "Long-term semantic memory (vector/graph stores) and episodic memory",
+      "line": 186
+     },
+     {
+      "title": "Memory extraction, consolidation, conflict resolution, and decay",
+      "line": 187
+     },
+     {
+      "title": "Preventing memory poisoning and stale-fact hallucinations",
+      "line": 188
+     }
+    ]
+   },
+   {
+    "num": "07.4",
+    "title": "Multi-agent coordination and human-in-the-loop",
+    "line": 189,
+    "subs": [
+     {
+      "title": "Orchestrator-worker, router-specialist, and peer swarm topologies",
+      "line": 190
+     },
+     {
+      "title": "Context isolation between subagents and handoff contracts",
+      "line": 191
+     },
+     {
+      "title": "Human-in-the-loop (HITL) approval gates for high-impact actions",
+      "line": 192
+     },
+     {
+      "title": "Interruptibility, steering, and async notification patterns",
+      "line": 193
+     },
+     {
+      "title": "Bounded autonomy policies and escalation paths",
+      "line": 194
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "08",
+  "title": "Agent Execution, Sandboxing, and AI Security",
+  "line": 195,
+  "topics": [
+   {
+    "num": "08.1",
+    "title": "Sandboxed code and tool execution",
+    "line": 196,
+    "subs": [
+     {
+      "title": "OS containers vs gVisor vs KVM microVMs (Firecracker)",
+      "line": 197
+     },
+     {
+      "title": "Filesystem isolation, ephemeral workspaces, and read-only mounts",
+      "line": 198
+     },
+     {
+      "title": "Network egress allowlists, DNS pinning, and metadata-IP blocking",
+      "line": 199
+     },
+     {
+      "title": "CPU, memory, PID, and wall-clock cgroup/rlimit caps",
+      "line": 200
+     },
+     {
+      "title": "Artifact extraction and post-execution cleanup",
+      "line": 201
+     }
+    ]
+   },
+   {
+    "num": "08.2",
+    "title": "Prompt injection and untrusted input defense",
+    "line": 202,
+    "subs": [
+     {
+      "title": "Direct vs indirect prompt injection (web pages, PDFs, emails, tool outputs)",
+      "line": 203
+     },
+     {
+      "title": "Data/instruction separation and privilege tagging",
+      "line": 204
+     },
+     {
+      "title": "Confused-deputy attacks against connected tools and OAuth scopes",
+      "line": 205
+     },
+     {
+      "title": "Defense-in-depth (input classifiers, structural delimiters, dual-LLM checks)",
+      "line": 206
+     },
+     {
+      "title": "Canaries and behavioral anomaly detection",
+      "line": 207
+     }
+    ]
+   },
+   {
+    "num": "08.3",
+    "title": "Credential boundaries, exfiltration, and guardrails",
+    "line": 208,
+    "subs": [
+     {
+      "title": "Zero-trust secret injection (proxy-injected tokens, never in model context)",
+      "line": 209
+     },
+     {
+      "title": "Tool allowlists, parameter validators, and egress DLP scanning",
+      "line": 210
+     },
+     {
+      "title": "Output guardrails (PII redaction, toxicity, schema/policy enforcement)",
+      "line": 211
+     },
+     {
+      "title": "Bounded repair loops for generated code and SQL",
+      "line": 212
+     },
+     {
+      "title": "Tamper-evident audit logs of prompts, tool calls, and approvals",
+      "line": 213
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "09",
+  "title": "AI Evaluation, Quality, and Observability",
+  "line": 214,
+  "topics": [
+   {
+    "num": "09.1",
+    "title": "Offline evaluation and LLM-as-a-judge",
+    "line": 215,
+    "subs": [
+     {
+      "title": "Golden datasets, stratified failure slices, and adversarial suites",
+      "line": 216
+     },
+     {
+      "title": "Deterministic assertions (schema, regex, unit tests, execution)",
+      "line": 217
+     },
+     {
+      "title": "LLM-as-a-judge calibration, pairwise comparison, and position/verbosity bias",
+      "line": 218
+     },
+     {
+      "title": "Reference-based vs reference-free rubrics",
+      "line": 219
+     },
+     {
+      "title": "CI regression gates and variance handling (pass@k, majority vote)",
+      "line": 220
+     }
+    ]
+   },
+   {
+    "num": "09.2",
+    "title": "RAG and agent trajectory evaluation",
+    "line": 221,
+    "subs": [
+     {
+      "title": "Retrieval metrics (Recall@k, MRR, NDCG) vs generation metrics",
+      "line": 222
+     },
+     {
+      "title": "Faithfulness (groundedness), answer relevance, and context precision",
+      "line": 223
+     },
+     {
+      "title": "Agent trajectory evaluation (tool selection, argument accuracy, step efficiency)",
+      "line": 224
+     },
+     {
+      "title": "Goal completion rate vs token cost and wall-clock latency",
+      "line": 225
+     },
+     {
+      "title": "Failure taxonomy and error-analysis clustering",
+      "line": 226
+     }
+    ]
+   },
+   {
+    "num": "09.3",
+    "title": "Online evaluation and AI observability",
+    "line": 227,
+    "subs": [
+     {
+      "title": "OpenTelemetry GenAI semantic conventions and trace spans",
+      "line": 228
+     },
+     {
+      "title": "Token usage, TTFT, TPOT, cache hit rate, and cost attribution per tenant",
+      "line": 229
+     },
+     {
+      "title": "Online A/B testing, shadow deployments, and interleaving",
+      "line": 230
+     },
+     {
+      "title": "Implicit/explicit user signals (thumbs, edits, retries, abandonment)",
+      "line": 231
+     },
+     {
+      "title": "Prompt/model version correlation and drift alerting",
+      "line": 232
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "10",
+  "title": "Inference Serving, GPU Systems, and AI Infrastructure",
+  "line": 233,
+  "topics": [
+   {
+    "num": "10.1",
+    "title": "Prefill, decode, and hardware bottlenecks",
+    "line": 234,
+    "subs": [
+     {
+      "title": "Compute-bound prefill vs memory-bandwidth-bound autoregressive decode",
+      "line": 235
+     },
+     {
+      "title": "Arithmetic intensity, Tensor Cores, and HBM bandwidth limits",
+      "line": 236
+     },
+     {
+      "title": "Time To First Token (TTFT), Time Per Output Token (TPOT), and throughput",
+      "line": 237
+     },
+     {
+      "title": "KV cache capacity math and max batch-size limits",
+      "line": 238
+     },
+     {
+      "title": "Disaggregated prefill and decode serving pools",
+      "line": 239
+     }
+    ]
+   },
+   {
+    "num": "10.2",
+    "title": "Batching, PagedAttention, and acceleration",
+    "line": 240,
+    "subs": [
+     {
+      "title": "Static vs dynamic vs continuous (iteration-level) batching",
+      "line": 241
+     },
+     {
+      "title": "PagedAttention virtual memory blocks and prefix sharing (RadixAttention)",
+      "line": 242
+     },
+     {
+      "title": "Chunked prefill to protect decode SLOs from long prompts",
+      "line": 243
+     },
+     {
+      "title": "Speculative decoding (draft model, Medusa, Eagle)",
+      "line": 244
+     },
+     {
+      "title": "Tensor parallelism (NVLink) vs pipeline parallelism vs replica scaling",
+      "line": 245
+     }
+    ]
+   },
+   {
+    "num": "10.3",
+    "title": "Inference gateways and production operations",
+    "line": 246,
+    "subs": [
+     {
+      "title": "Token-bucket rate limiting by TPM (tokens/min) and RPM",
+      "line": 247
+     },
+     {
+      "title": "Semantic caching (embedding lookup) vs exact prompt-prefix caching",
+      "line": 248
+     },
+     {
+      "title": "Multi-region routing, cold-start weights streaming, and MIG/fractional GPUs",
+      "line": 249
+     },
+     {
+      "title": "Model registries, canary rollouts, and shadow traffic",
+      "line": 250
+     },
+     {
+      "title": "Provider failover and SLA/SLO error-budget management",
+      "line": 251
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "11",
+  "title": "Multimodal, Reasoning, and Emerging Patterns",
+  "line": 252,
+  "topics": [
+   {
+    "num": "11.1",
+    "title": "Vision, audio, and multimodal pipelines",
+    "line": 253,
+    "subs": [
+     {
+      "title": "Vision-Language Models (patch tokenization, OCR-free document parsing)",
+      "line": 254
+     },
+     {
+      "title": "Speech-to-Text, Text-to-Speech, and full-duplex voice-agent latency budgets",
+      "line": 255
+     },
+     {
+      "title": "Multimodal embeddings and cross-modal retrieval",
+      "line": 256
+     },
+     {
+      "title": "Media preprocessing, frame sampling, and bandwidth control",
+      "line": 257
+     }
+    ]
+   },
+   {
+    "num": "11.2",
+    "title": "Reasoning models and test-time compute",
+    "line": 258,
+    "subs": [
+     {
+      "title": "Chain-of-thought, tree-of-thought, and verifier-guided search",
+      "line": 259
+     },
+     {
+      "title": "Test-time compute scaling vs pre-training scaling",
+      "line": 260
+     },
+     {
+      "title": "Reasoning token budgets, latency trade-offs, and hidden-trace handling",
+      "line": 261
+     },
+     {
+      "title": "Combining symbolic solvers/verifiers with neural generators",
+      "line": 262
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "12",
+  "title": "AI System Design Case Studies",
+  "line": 263,
+  "topics": [
+   {
+    "num": "12.1",
+    "title": "Enterprise cited RAG platform",
+    "line": 264,
+    "subs": [
+     {
+      "title": "Hybrid ingestion, permission-aware chunking, and incremental sync",
+      "line": 265
+     },
+     {
+      "title": "Hybrid retrieval + cross-encoder reranking + grounded citations",
+      "line": 266
+     },
+     {
+      "title": "Latency/cost budgeting and multi-tenant isolation",
+      "line": 267
+     },
+     {
+      "title": "Evaluation harness and drift monitoring",
+      "line": 268
+     },
+     {
+      "title": "Trade-offs and failure recovery",
+      "line": 269
+     }
+    ]
+   },
+   {
+    "num": "12.2",
+    "title": "AI incident triage and runbook assistant",
+    "line": 270,
+    "subs": [
+     {
+      "title": "Alert/log ingestion, deduplication, and semantic clustering",
+      "line": 271
+     },
+     {
+      "title": "Historical incident retrieval + live telemetry tool calls",
+      "line": 272
+     },
+     {
+      "title": "Confidence thresholds, HITL approval, and escalation safety",
+      "line": 273
+     },
+     {
+      "title": "Feedback loop from resolved postmortems",
+      "line": 274
+     },
+     {
+      "title": "Operational SLOs and fallback path",
+      "line": 275
+     }
+    ]
+   },
+   {
+    "num": "12.3",
+    "title": "Sandboxed AI code builder and repair loop",
+    "line": 276,
+    "subs": [
+     {
+      "title": "Requirement decomposition and multi-file code generation",
+      "line": 277
+     },
+     {
+      "title": "MicroVM/container sandbox execution, build, and test harness",
+      "line": 278
+     },
+     {
+      "title": "Bounded repair loop with diff verification and max-retry caps",
+      "line": 279
+     },
+     {
+      "title": "Prompt-injection and supply-chain security controls",
+      "line": 280
+     },
+     {
+      "title": "Streaming progress UX and artifact export",
+      "line": 281
+     }
+    ]
+   },
+   {
+    "num": "12.4",
+    "title": "Multi-model AI gateway and high-throughput inference platform",
+    "line": 282,
+    "subs": [
+     {
+      "title": "Unified OpenAI-compatible gateway, TPM quotas, and semantic/prefix cache",
+      "line": 283
+     },
+     {
+      "title": "Tiered routing, fallback cascades, and vLLM/PagedAttention cluster sizing",
+      "line": 284
+     },
+     {
+      "title": "Token-level observability and per-tenant cost attribution",
+      "line": 285
+     },
+     {
+      "title": "Canary model evaluation and circuit breakers",
+      "line": 286
+     },
+     {
+      "title": "Scaling math and bottlenecks",
+      "line": 287
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": "13",
+  "title": "AI Tooling, Practical Projects, and Mastery",
+  "line": 288,
+  "topics": [
+   {
+    "num": "13.1",
+    "title": "Python AI engineering stack and tooling",
+    "line": 289,
+    "subs": [
+     {
+      "title": "PyTorch, Hugging Face Transformers, vLLM, and llama.cpp",
+      "line": 290
+     },
+     {
+      "title": "Vector DB clients, orchestration (LangGraph / custom state machines), and MCP SDKs",
+      "line": 291
+     },
+     {
+      "title": "Evaluation harnesses, synthetic test generators, and OTel tracing",
+      "line": 292
+     },
+     {
+      "title": "Reproducible environments (`uv`, lockfiles, GPU container images)",
+      "line": 293
+     },
+     {
+      "title": "Structured output libraries (Pydantic / Instructor)",
+      "line": 294
+     }
+    ]
+   },
+   {
+    "num": "13.2",
+    "title": "Progressive AI engineering projects",
+    "line": 295,
+    "subs": [
+     {
+      "title": "Tiered deterministic + LLM classifier (maps to Trim #31 \u2014 Proposed design / verify)",
+      "line": 296
+     },
+     {
+      "title": "Cited enterprise RAG platform (maps to AiKnow #32 \u2014 Proposed design)",
+      "line": 297
+     },
+     {
+      "title": "Incident triage agent (maps to Sortwise #33 \u2014 Proposed design / verify)",
+      "line": 298
+     },
+     {
+      "title": "Sandboxed code runner & app builder (maps to Kiln #19, Proofline #37, Shipshape #38 \u2014 Proposed design / verify)",
+      "line": 299
+     },
+     {
+      "title": "Agent evals & workflow orchestrator (maps to Gauge #35, Weave #36 \u2014 Proposed design)",
+      "line": 300
+     }
+    ]
+   },
+   {
+    "num": "13.3",
+    "title": "AI system design interviews and mastery",
+    "line": 301,
+    "subs": [
+     {
+      "title": "Framing AI vs non-AI components (when NOT to use an LLM)",
+      "line": 302
+     },
+     {
+      "title": "Latency, VRAM, and token unit-economics estimation drills",
+      "line": 303
+     },
+     {
+      "title": "Designing evals, safety boundaries, and fallback loops in interviews",
+      "line": 304
+     },
+     {
+      "title": "Reviewing AI failure modes (hallucination, injection, cost blowup)",
+      "line": 305
+     },
+     {
+      "title": "8-stage mastery tracking rubric",
+      "line": 306
+     }
+    ]
+   }
+  ]
+ }
+]
